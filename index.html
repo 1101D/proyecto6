@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Informes desde Excel</title>
+    <meta name="description" content="Sube un Excel y obtén gráficos, un informe ejecutivo y un informe técnico en PDF. Tus datos no salen de tu computador.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><rect x='7' y='17' width='4' height='8' rx='1' fill='white'/><rect x='14' y='11' width='4' height='14' rx='1' fill='white'/><rect x='21' y='7' width='4' height='18' rx='1' fill='white'/></svg>">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="barra no-imprimir">
+        <div class="contenedor barra__contenido">
+            <a href="./" class="marca">
+                <span class="marca__icono" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg>
+                </span>
+                Informes desde Excel
+            </a>
+            <span class="privacidad">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1 14-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9l-7 7Z"/></svg>
+                Tus datos no salen de tu computador
+            </span>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="contenedor inicio">
+            <div class="inicio__texto">
+                <p class="etiqueta">Excel → gráficos → PDF</p>
+                <h1>Convierte un Excel en un informe listo para presentar</h1>
+                <p class="bajada">Sube tu planilla y obtén al instante un <strong>informe ejecutivo</strong> con gráficos y conclusiones, y un <strong>informe técnico</strong> con estadísticas y revisión de calidad de los datos. Descárgalos en PDF.</p>
+            </div>
+
+            <label id="zona-carga" class="zona-carga">
+                <input id="archivo" type="file" accept=".xlsx,.xls,.xlsm,.ods,.csv" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm4 18H6V4h7v5h5v11Zm-9.5-4.5 2.1-3.2-2-3.3h1.7l1.2 2.1 1.2-2.1h1.6l-2 3.3 2.1 3.2h-1.7l-1.3-2.1-1.3 2.1H8.5Z"/></svg>
+                <span class="zona-carga__titulo">Arrastra tu archivo aquí o <u>elígelo</u></span>
+                <span class="zona-carga__detalle">Excel (.xlsx, .xls), OpenDocument (.ods) o CSV · hasta 10 MB · primera fila = encabezados</span>
+            </label>
+
+            <div id="error" class="alerta" role="alert" hidden></div>
+
+            <div class="inicio__acciones">
+                <button id="usar-ejemplo" type="button" class="boton boton--principal">Probar con datos de ejemplo</button>
+                <button id="descargar-ejemplo" type="button" class="boton boton--secundario">Descargar el Excel de ejemplo</button>
+            </div>
+
+            <ul class="caracteristicas">
+                <li>
+                    <strong>Informe ejecutivo</strong>
+                    <span>Una página: cifras clave, 2 gráficos y conclusiones escritas en lenguaje simple.</span>
+                </li>
+                <li>
+                    <strong>Informe técnico</strong>
+                    <span>Perfil de cada columna, estadísticas, distribución, valores atípicos y datos faltantes.</span>
+                </li>
+                <li>
+                    <strong>Privado y sin instalar nada</strong>
+                    <span>Todo se calcula en tu navegador. El archivo nunca se sube a un servidor.</span>
+                </li>
+            </ul>
+        </section>
+
+        <section id="panel" class="panel" hidden>
+            <div class="controles no-imprimir">
+                <div class="contenedor controles__contenido">
+                    <div class="controles__fila">
+                        <div class="pestanas" role="tablist" aria-label="Tipo de informe">
+                            <button type="button" role="tab" class="pestana" data-tipo="ejecutivo" aria-selected="true">Informe ejecutivo</button>
+                            <button type="button" role="tab" class="pestana" data-tipo="tecnico" aria-selected="false">Informe técnico</button>
+                        </div>
+                        <div class="controles__botones">
+                            <button id="descargar-pdf" type="button" class="boton boton--principal">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16 7 11l1.4-1.4 2.6 2.6V4h2v8.2l2.6-2.6L17 11l-5 5Zm-7 4v-2h14v2H5Z"/></svg>
+                                Descargar PDF
+                            </button>
+                            <button id="otro-archivo" type="button" class="boton boton--secundario">Cargar otro archivo</button>
+                        </div>
+                    </div>
+                    <div class="controles__fila controles__fila--opciones">
+                        <span id="nombre-archivo" class="nombre-archivo"></span>
+                        <label id="campo-hoja" class="campo" hidden>Hoja <select id="hoja"></select></label>
+                        <label class="campo">Valor a analizar <select id="sel-metrica"></select></label>
+                        <label class="campo">Fecha <select id="sel-fecha"></select></label>
+                        <label class="campo">Agrupar por <select id="sel-categoria"></select></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contenedor escritorio">
+                <article id="informe" class="hoja-informe" aria-live="polite"></article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie no-imprimir">
+        <div class="contenedor">Hecho con HTML, CSS y JavaScript · SheetJS para leer Excel · Apache ECharts para los gráficos</div>
+    </footer>
+
+    <script src="vendor/xlsx.full.min.js"></script>
+    <script src="vendor/echarts.min.js"></script>
+    <script src="js/analisis.js"></script>
+    <script src="js/ejemplo.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
